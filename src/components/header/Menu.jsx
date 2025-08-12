@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { Link, useLocation } from 'react-router-dom';
-import { headerMenus } from '../../data/header';
+import { headerMenus, searchKeyword } from '../../data/header';
 
     const Menu = () => {
         const location = useLocation();
@@ -19,6 +19,17 @@ import { headerMenus } from '../../data/header';
                 </Link>
             </li>
             ))}
+        </ul>
+        <ul className="keyword">
+            {
+            searchKeyword.map((keyword, key)=>(
+                <li key={key} className={location.pathname === keyword.src ? 'active' : ''}>
+                    <Link to={keyword.src}>
+                        {keyword.title}
+                    </Link>
+                </li>
+            ))
+            }
         </ul>
         </nav>
     );

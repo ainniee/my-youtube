@@ -1,16 +1,22 @@
-import React from 'react'
+import  { useEffect, useState } from 'react'
 
 import { Link } from 'react-router-dom';
 import { todayText } from '../../data/today';
 
 
- 
-
-    
-
     const Today = () => {
+        const [loading, setLoading] = useState(true);
+
+            useEffect(() => {
+                setTimeout(() => {
+                setLoading(false);
+                }, 300);
+            }, []);
+            
+        const todayClass = loading ? 'isLoading' : 'isLoaded';
+        
     return (
-        <section id='today'>
+        <section id='today' className={todayClass}>
         <div className='today__inner'>
             <div className='today__thumb play__icon'>
                 <Link to={todayText[0].page}>

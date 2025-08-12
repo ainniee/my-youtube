@@ -22,7 +22,7 @@ export const headerMenus =[
     {
         title:"추천 영상",
         icon:<BiCameraMovie />,
-        src:"today"
+        src:"/today"
     },
     {
         title:"추천 음악",
